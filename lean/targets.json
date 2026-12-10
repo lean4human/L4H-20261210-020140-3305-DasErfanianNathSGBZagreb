@@ -24,6 +24,30 @@
           "value": "该题考察在所有子群生成二部图上，分别按顶点数和边数归一化后的两个 Zagreb 指数是否总满足同一方向的不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "A one-element group gives two vertices and one edge, with both normalized indices equal to one. Subgroups without generating pairs remain as degree-zero vertices.",
+        "correspondence": {
+          "conclusion": "The frozen target states the first Zagreb index divided by the vertex count is at most the second Zagreb index divided by the edge count for each finite group.",
+          "correspondence": "The target is the universal comparison expressed in equation (2) and Theorem 3.3. Its negation is the existence of the counterexample requested by Problem 3.10.",
+          "definitions": "Section 1 on pages 1–2 specifies the graph and degree-based Zagreb indices. Theorems 3.1–3.3 describe their values, the edge count and the comparison on this graph.",
+          "hypotheses": "The group is arbitrary and finite. Its graph uses all ordered pairs and all subgroups, including repeated pair entries and subgroup isolates.",
+          "reviewer": "site-review-KxpoxHkIEYWURI_jy6lGudWkrOPWXVL2v9r5a7p4590",
+          "scope": "This review covers Problem 3.10 in arXiv:2501.06124v1. Page 2 separately reports the counterexample to the comparison on all simple finite graphs.",
+          "source_statement": "In arXiv:2501.06124v1, section 3, Problem 3.10 on printed and PDF page 13 asks whether some finite group has an SGB graph that violates the Hansen–Vukičević inequality."
+        },
+        "dependencies": "The frozen target imports Mathlib for subgroups, finite cardinalities, simple graphs, unordered edges and real arithmetic. The pinned TrureTuring solution is a separate citation.",
+        "domains": "The group carrier is a Type equipped with Group and Fintype. The graph vertices use a tagged sum of pairs and subgroups, and the normalized index values lie in the reals.",
+        "evidence": {
+          "audit_sha256": "e0813a4aed688adbe712ef3e7ce1e6094f922117a1c9606ab11799f5b32340f8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d5a0d4520dc1b023380378ac633d79cf938605e3a603bfefecb5f0f1f5914b85"
+        },
+        "nonvacuity": "Finite groups have the identity pair, which yields one graph edge. Both count denominators are positive and the conclusion applies without any extra antecedent.",
+        "preparer": "site-publication-3f9f9092b6ecc76eb1dc7996b87d505c319c7aac",
+        "reviewer": "site-review-KxpoxHkIEYWURI_jy6lGudWkrOPWXVL2v9r5a7p4590",
+        "source_sha256": "9b3636603ff4409a5f7a40b297de8ae396a106466f38e218e5d77925ae389464",
+        "target_digest": "703959bdd446e13b108bc1a09c816df0e4b3d7c91df369ef75f59f633534f83e"
+      },
       "source": {
         "authors": [
           "Shrabani Das",
@@ -36,7 +60,7 @@
         "revision": "3f9f9092b6ecc76eb1dc7996b87d505c319c7aac",
         "sha256": "9b3636603ff4409a5f7a40b297de8ae396a106466f38e218e5d77925ae389464"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "703959bdd446e13b108bc1a09c816df0e4b3d7c91df369ef75f59f633534f83e"
     }
   }
