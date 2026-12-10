@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Problem 3.10 asks whether a finite group with a counterexample graph exists. The Lean target states the inequality for every finite group.",
+      "id": "finite-groups",
+      "lean_fragment": "∀ (G : Type) [Group G] [Fintype G],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(L(G)\\) be the set of all subgroups of the finite group \\(G\\). The vertex set of \\(\\mathcal{B}(G)\\) is the disjoint union \\((G\\times G)\\sqcup L(G)\\).",
+      "id": "vertex-parts",
+      "lean_fragment": "abbrev SGBZagreb.Vertex (G : Type) [Group G] := (G × G) ⊕ Subgroup G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pair \\((a,b)\\) is adjacent precisely to the subgroup \\(\\langle a,b\\rangle\\). Pairs are ordered and may have equal entries. All subgroups are included, including isolated vertices. The group \\(G\\) may be trivial.",
+      "id": "generating-adjacency",
+      "lean_fragment": "  Adj x y := match x, y with\n    | .inl p, .inr H => Subgroup.closure ({p.1, p.2} : Set G) = H\n    | .inr H, .inl p => Subgroup.closure ({p.1, p.2} : Set G) = H\n    | _, _ => False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[M_1(X)=\\sum_{v\\in V(X)} d_X(v)^2,\\qquad M_2(X)=\\sum_{\\{u,v\\}\\in E(X)} d_X(u)d_X(v).\\]",
+      "id": "zagreb-indices",
+      "lean_fragment": "noncomputable def SGBZagreb.firstZagreb {V : Type} [Fintype V] (g : SimpleGraph V) : ℝ := by\n  classical\n  exact ∑ v : V, (g.degree v : ℝ)^2\n\n/-- The product of the two vertex degrees is independent of their order. -/\nnoncomputable def SGBZagreb.endpointProduct {V : Type} [Fintype V]\n    (g : SimpleGraph V) : Sym2 V → ℝ := by\n  classical\n  exact Sym2.lift ⟨fun u v => (g.degree u : ℝ) * (g.degree v : ℝ), fun _ _ => mul_comm _ _⟩\n\n/-- The second Zagreb index sums the degree products over the unordered edges. -/\nnoncomputable def SGBZagreb.secondZagreb {V : Type} [Fintype V] (g : SimpleGraph V) : ℝ := by\n  classical\n  exact ∑ e ∈ g.edgeFinset, SGBZagreb.endpointProduct g e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(\\mathcal{B}(G)\\) the denominators are \\(|G|^2+|L(G)|\\) and \\(|G|^2\\), both positive.",
+      "id": "cardinalities",
+      "lean_fragment": "    SGBZagreb.firstZagreb (SGBZagreb.graph G) / (Fintype.card (SGBZagreb.Vertex G) : ℝ) ≤\n      SGBZagreb.secondZagreb (SGBZagreb.graph G) /\n        ((SGBZagreb.graph G).edgeFinset.card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\\frac{M_1(\\mathcal{B}(G))}{|V(\\mathcal{B}(G))|}\\le \\frac{M_2(\\mathcal{B}(G))}{|E(\\mathcal{B}(G))|}.\\]",
+      "id": "normalized-inequality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (G : Type) [Group G] [Fintype G],\n    letI : Fintype (Subgroup G) := SGBZagreb.subgroupFintype G\n    SGBZagreb.firstZagreb (SGBZagreb.graph G) / (Fintype.card (SGBZagreb.Vertex G) : ℝ) ≤\n      SGBZagreb.secondZagreb (SGBZagreb.graph G) /\n        ((SGBZagreb.graph G).edgeFinset.card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3f9f9092b6ecc76eb1dc7996b87d505c319c7aac",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the comparison for every finite group using the literal bipartite graph, vertex and edge counts, and two degree-based sums.",
+      "credit": "Shrabani Das, Ahmad Erfanian and Rajat Kanti Nath posed Problem 3.10 in 2025. Pierre Hansen and Damir Vukičević supplied the comparison cited by the preprint. The fixed formal proof is credited separately to TrureTuring contributors.",
+      "motivation": "The preprint verifies the Zagreb comparison for several cyclic, dihedral and dicyclic families. Problem 3.10 asks whether any finite group yields a counterexample.",
+      "statement": "Does the subgroup generating bipartite graph \\(\\mathcal{B}(G)\\) of every finite group \\(G\\) satisfy the Hansen–Vukičević inequality?\n\n\\[\\frac{M_1(\\mathcal{B}(G))}{|V(\\mathcal{B}(G))|}\\le \\frac{M_2(\\mathcal{B}(G))}{|E(\\mathcal{B}(G))|}.\\]\n\nProblem 3.10 asks whether a finite group with a counterexample graph exists. The Lean target states the inequality for every finite group.",
+      "title": "The Hansen–Vukičević conjecture for subgroup generating bipartite graphs (Das–Erfanian–Nath, Problem 3.10)"
+    },
+    "zh": {
+      "contribution": "冻结目标以有序对与全部子群的不交并构造原文的二部图，按实际顶点数与无序边数归一化两个指数，并对所有有限群断言该比较。",
+      "credit": "Shrabani Das、Ahmad Erfanian 与 Rajat Kanti Nath 于 2025 年提出问题 3.10。论文引用 Hansen 和 Vukičević 提出的指标比较。全称命题的固定形式化证明归功于 TrureTuring 贡献者。",
+      "motivation": "原文对指定的循环群、二面体群和双循环群族验证了 Zagreb 指数的比较，并在问题 3.10 中问是否存在有限群给出反例。",
+      "statement": "对任意有限群 \\(G\\)，其子群生成二部图 \\(\\mathcal{B}(G)\\) 是否都满足 Hansen–Vukičević 不等式？\n\n\\[\\frac{M_1(\\mathcal{B}(G))}{|V(\\mathcal{B}(G))|}\\le \\frac{M_2(\\mathcal{B}(G))}{|E(\\mathcal{B}(G))|}.\\]\n\n原文第 3.10 题问是否存在有限群，使其子群生成二部图违反该不等式。Lean 目标断言该不等式对每个有限群成立。",
+      "title": "子群生成二部图的 Hansen–Vukičević 猜想（Das–Erfanian–Nath 问题 3.10）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-020140-3305-DasErfanianNathSGBZagreb",
+  "review_scope": {
+    "boundary_cases": "A one-element group gives two vertices and one edge, with both normalized indices equal to one. Subgroups without generating pairs remain as degree-zero vertices.",
+    "correspondence": {
+      "conclusion": "The frozen target states the first Zagreb index divided by the vertex count is at most the second Zagreb index divided by the edge count for each finite group.",
+      "correspondence": "The target is the universal comparison expressed in equation (2) and Theorem 3.3. Its negation is the existence of the counterexample requested by Problem 3.10.",
+      "definitions": "Section 1 on pages 1–2 specifies the graph and degree-based Zagreb indices. Theorems 3.1–3.3 describe their values, the edge count and the comparison on this graph.",
+      "hypotheses": "The group is arbitrary and finite. Its graph uses all ordered pairs and all subgroups, including repeated pair entries and subgroup isolates.",
+      "reviewer": "site-review-KxpoxHkIEYWURI_jy6lGudWkrOPWXVL2v9r5a7p4590",
+      "scope": "This review covers Problem 3.10 in arXiv:2501.06124v1. Page 2 separately reports the counterexample to the comparison on all simple finite graphs.",
+      "source_statement": "In arXiv:2501.06124v1, section 3, Problem 3.10 on printed and PDF page 13 asks whether some finite group has an SGB graph that violates the Hansen–Vukičević inequality."
+    },
+    "dependencies": "The frozen target imports Mathlib for subgroups, finite cardinalities, simple graphs, unordered edges and real arithmetic. The pinned TrureTuring solution is a separate citation.",
+    "domains": "The group carrier is a Type equipped with Group and Fintype. The graph vertices use a tagged sum of pairs and subgroups, and the normalized index values lie in the reals.",
+    "nonvacuity": "Finite groups have the identity pair, which yields one graph edge. Both count denominators are positive and the conclusion applies without any extra antecedent.",
+    "preparer": "site-publication-3f9f9092b6ecc76eb1dc7996b87d505c319c7aac",
+    "reviewer": "site-review-KxpoxHkIEYWURI_jy6lGudWkrOPWXVL2v9r5a7p4590",
+    "source_sha256": "9b3636603ff4409a5f7a40b297de8ae396a106466f38e218e5d77925ae389464",
+    "target_digest": "703959bdd446e13b108bc1a09c816df0e4b3d7c91df369ef75f59f633534f83e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shrabani Das",
+      "Ahmad Erfanian",
+      "Rajat Kanti Nath"
+    ],
+    "locator": "arXiv:2501.06124v1, §3, Problem 3.10, printed p. 13 and PDF p. 13.",
+    "path": "README.md",
+    "prior_credit": "Das, Erfanian, and Nath derive formulas for both indices and an equivalent criterion in Theorems 3.1–3.3. Theorems 3.4–3.9 verify the inequality for the specified families of cyclic, dihedral, and dicyclic groups.",
+    "revision": "3f9f9092b6ecc76eb1dc7996b87d505c319c7aac",
+    "sha256": "9b3636603ff4409a5f7a40b297de8ae396a106466f38e218e5d77925ae389464"
+  },
+  "source_digest": "9b3636603ff4409a5f7a40b297de8ae396a106466f38e218e5d77925ae389464",
+  "sources": {
+    "README.md": {
+      "sha256": "9b3636603ff4409a5f7a40b297de8ae396a106466f38e218e5d77925ae389464"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Classical\n\n/-- The two vertex parts are all ordered pairs and all subgroups. -/\nabbrev SGBZagreb.Vertex (G : Type) [Group G] := (G × G) ⊕ Subgroup G\n\n/-- Each pair is joined to the subgroup it generates. -/\ndef SGBZagreb.graph (G : Type) [Group G] : SimpleGraph (SGBZagreb.Vertex G) where\n  Adj x y := match x, y with\n    | .inl p, .inr H => Subgroup.closure ({p.1, p.2} : Set G) = H\n    | .inr H, .inl p => Subgroup.closure ({p.1, p.2} : Set G) = H\n    | _, _ => False\n  symm := ⟨by intro x y; cases x <;> cases y <;> exact id⟩\n  loopless := ⟨by intro x; cases x <;> exact id⟩\n\nnoncomputable def SGBZagreb.subgroupFintype (G : Type) [Group G] [Fintype G] :\n    Fintype (Subgroup G) := by\n  classical\n  exact Fintype.ofInjective (fun H : Subgroup G => (H : Set G)) SetLike.coe_injective\n\n/-- The first Zagreb index sums squared degrees over all vertices. -/\nnoncomputable def SGBZagreb.firstZagreb {V : Type} [Fintype V] (g : SimpleGraph V) : ℝ := by\n  classical\n  exact ∑ v : V, (g.degree v : ℝ)^2\n\n/-- The product of the two vertex degrees is independent of their order. -/\nnoncomputable def SGBZagreb.endpointProduct {V : Type} [Fintype V]\n    (g : SimpleGraph V) : Sym2 V → ℝ := by\n  classical\n  exact Sym2.lift ⟨fun u v => (g.degree u : ℝ) * (g.degree v : ℝ), fun _ _ => mul_comm _ _⟩\n\n/-- The second Zagreb index sums the degree products over the unordered edges. -/\nnoncomputable def SGBZagreb.secondZagreb {V : Type} [Fintype V] (g : SimpleGraph V) : ℝ := by\n  classical\n  exact ∑ e ∈ g.edgeFinset, SGBZagreb.endpointProduct g e\n\n/-- The universal inequality underlying Das, Erfanian and Nath's Problem 3.10. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [Group G] [Fintype G],\n    letI : Fintype (Subgroup G) := SGBZagreb.subgroupFintype G\n    SGBZagreb.firstZagreb (SGBZagreb.graph G) / (Fintype.card (SGBZagreb.Vertex G) : ℝ) ≤\n      SGBZagreb.secondZagreb (SGBZagreb.graph G) /\n        ((SGBZagreb.graph G).edgeFinset.card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "703959bdd446e13b108bc1a09c816df0e4b3d7c91df369ef75f59f633534f83e"
+  },
+  "target_id": "proposition"
+}
