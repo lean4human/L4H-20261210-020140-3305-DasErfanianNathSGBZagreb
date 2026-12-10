@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-020140-3305-DasErfanianNathSGBZagreb",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the subgroup generating bipartite graph \\(\\mathcal{B}(G)\\) of every finite group \\(G\\) satisfy the Hansen–Vukičević inequality?\n\n\\[\\frac{M_1(\\mathcal{B}(G))}{|V(\\mathcal{B}(G))|}\\le \\frac{M_2(\\mathcal{B}(G))}{|E(\\mathcal{B}(G))|}.\\]\n\nProblem 3.10 asks whether a finite group with a counterexample graph exists. The Lean target states the inequality for every finite group.",
+          "title": "The Hansen–Vukičević conjecture for subgroup generating bipartite graphs (Das–Erfanian–Nath, Problem 3.10)",
+          "value": "The question asks whether the normalization by vertices and edges yields the same ordering of the two Zagreb indices throughout the class of subgroup generating bipartite graphs."
+        },
+        "zh": {
+          "statement": "对任意有限群 \\(G\\)，其子群生成二部图 \\(\\mathcal{B}(G)\\) 是否都满足 Hansen–Vukičević 不等式？\n\n\\[\\frac{M_1(\\mathcal{B}(G))}{|V(\\mathcal{B}(G))|}\\le \\frac{M_2(\\mathcal{B}(G))}{|E(\\mathcal{B}(G))|}.\\]\n\n原文第 3.10 题问是否存在有限群，使其子群生成二部图违反该不等式。Lean 目标断言该不等式对每个有限群成立。",
+          "title": "子群生成二部图的 Hansen–Vukičević 猜想（Das–Erfanian–Nath 问题 3.10）",
+          "value": "该题考察在所有子群生成二部图上，分别按顶点数和边数归一化后的两个 Zagreb 指数是否总满足同一方向的不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shrabani Das",
+          "Ahmad Erfanian",
+          "Rajat Kanti Nath"
+        ],
+        "locator": "arXiv:2501.06124v1, §3, Problem 3.10, printed p. 13 and PDF p. 13.",
+        "path": "README.md",
+        "prior_credit": "Das, Erfanian, and Nath derive formulas for both indices and an equivalent criterion in Theorems 3.1–3.3. Theorems 3.4–3.9 verify the inequality for the specified families of cyclic, dihedral, and dicyclic groups.",
+        "revision": "3f9f9092b6ecc76eb1dc7996b87d505c319c7aac",
+        "sha256": "9b3636603ff4409a5f7a40b297de8ae396a106466f38e218e5d77925ae389464"
+      },
+      "state": "preparing",
+      "target_digest": "703959bdd446e13b108bc1a09c816df0e4b3d7c91df369ef75f59f633534f83e"
+    }
+  }
 }
